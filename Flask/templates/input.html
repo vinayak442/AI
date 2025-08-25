@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mushroom Classification Upload</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: url('https://images.unsplash.com/photo-1567954970774-58d6aa6c50d4?auto=format&fit=crop&w=1400&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.75);
+      flex: 1;
+      padding: 60px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .upload-container {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      max-width: 1100px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .upload-form {
+      flex: 1;
+      min-width: 300px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .upload-form h3 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #c2ffd4;
+    }
+
+    .file-label {
+      display: inline-block;
+      background: linear-gradient(to right, #00c853, #64dd17);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      width: fit-content;
+    }
+
+    .file-label:hover {
+      background: linear-gradient(to right, #00bfa5, #00c853);
+      transform: translateY(-2px);
+    }
+
+    #file_upload {
+      display: none;
+    }
+
+    #button-31 {
+      background: linear-gradient(to right, #00c853, #64dd17);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: fit-content;
+    }
+
+    #button-31:hover {
+      background: linear-gradient(to right, #00bfa5, #00c853);
+      transform: translateY(-2px);
+    }
+
+    .preview {
+      flex: 1;
+      min-width: 300px;
+      background-color: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    #image-preview {
+      max-width: 100%;
+      max-height: 400px;
+      border-radius: 12px;
+      border: 2px solid #ccc;
+      object-fit: cover;
+    }
+
+    #result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #c2ffd4;
+      background-color: rgba(255, 255, 255, 0.08);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 128, 0.3);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: rgba(0, 0, 0, 0.85);
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .upload-container {
+        flex-direction: column;
+      }
+
+      .upload-form {
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .file-label, #button-31 {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="upload-container">
+      <form action="/Mushroom-classification-predict" method="post" enctype="multipart/form-data" class="upload-form">
+        <h3>Upload a Mushroom Image to Classify</h3>
+        <input type="file" name="image_file" id="file_upload" class="file-input">
+        <label for="file_upload" class="file-label">Choose Image</label>
+        <button type="submit" id="button-31">Predict</button>
+
+        {% if prediction %}
+          <div id="result">
+            The Mushroom is = {{ prediction }}
+          </div>
+        {% endif %}
+      </form>
+      <div class="preview">
+        <img id="image-preview" alt="Image Preview" />
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Vinayak Patil. All rights reserved.
+  </footer>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>

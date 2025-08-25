@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Mushroom Classification Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: url('https://images.unsplash.com/photo-1567954970774-58d6aa6c50d4?auto=format&fit=crop&w=1400&q=80') no-repeat center center fixed;
+      background-size: cover;
+      color: #f5f5f5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .overlay {
+      background-color: rgba(0, 0, 0, 0.75);
+      flex: 1;
+      padding: 60px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .content-box {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      max-width: 1100px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .text-content {
+      flex: 1;
+      min-width: 300px;
+      padding: 40px;
+    }
+
+    .text-content h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .text-content h3 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #c2ffd4;
+      margin-bottom: 20px;
+    }
+
+    .text-content p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #e0e0e0;
+      margin-bottom: 35px;
+    }
+
+    .text-content button {
+      background: linear-gradient(to right, #00c853, #64dd17);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .text-content button:hover {
+      background: linear-gradient(to right, #00bfa5, #00c853);
+      transform: translateY(-2px);
+    }
+
+    .mushroom-image {
+      flex: 1;
+      min-width: 300px;
+      max-height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mushroom-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: rgba(0, 0, 0, 0.85);
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .content-box {
+        flex-direction: column;
+      }
+
+      .text-content {
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .text-content button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <div class="content-box">
+      <div class="text-content">
+        <h1>AI Mushroom Classification Project</h1>
+        <h3>Uncovering the Hidden Treasures of the Mushroom Kingdom</h3>
+        <p>
+          This project utilizes AI, deep learning, and transfer learning techniques to classify mushrooms into three major genera: <strong>Boletus</strong>, <strong>Lactarius</strong>, and <strong>Russula</strong>. These models aim to enhance fungal research and safety across various ecosystems.
+        </p>
+        <a href="{{ url_for('predict_page') }}">
+          <button>Start Detection</button>
+        </a>
+      </div>
+      <div class="mushroom-image">
+        <img src="https://th.bing.com/th/id/OIP.6VC4S5AMGrY8Ei6MAgXjggHaE8?cb=iwp2&rs=1&pid=ImgDetMain" alt="Mushroom Image">
+      </div>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 Vinayak Patil. All rights reserved.
+  </footer>
+</body>
+</html>
